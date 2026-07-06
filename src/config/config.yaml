@@ -1,0 +1,94 @@
+# Pipeline configuration (docs/PROJECT_REFERENCE.md §5).
+# Paths, collection settings, and the match registry. Loaded by src/collect.py.
+
+# Data directories, relative to the repository root.
+paths:
+  raw_dir: src/data/raw          # immutable Stage 0 outputs (download + parsed JSONL)
+  events_dir: src/data/events    # match event ground truth (one file per match)
+  interim_dir: src/data/interim  # Stage 1 cleaned chat
+  processed_dir: src/data/processed  # Stage 2+ classified / aggregated data
+
+collection:
+  # Default downloader backend. Per-match `downloader:` overrides this.
+  #   yt-dlp         — standard; fine for single-match VODs (~2-3h).
+  #   innertube-seek — seek/resume; collects the FULL chat of long streams that yt-dlp
+  #                    truncates (needs a JS runtime such as Deno on PATH). See collect.py.
+  downloader: yt-dlp
+  # If true, author channel IDs are hashed before being written (privacy). Off for now so the
+  # raw channel id is preserved; can be enabled without re-downloading the immutable raw file.
+  hash_author_id: false
+
+# Stage 2 sentiment (docs/PROJECT_REFERENCE.md §7 Stage 2). pysentimiento BERTimbau-based PT model.
+# First pass emits the 3 base classes (positive/negative/neutral); Mixed/sarcasm is deferred.
+sentiment:
+  task: sentiment   # pysentimiento task
+  lang: pt          # BERTimbau-based Portuguese model
+  batch_size: 32    # RTX 3050 6 GB target; tune 16–32 (--batch-size overrides)
+  fp16: true        # half precision on CUDA (falls back to fp32 if unavailable)
+
+# Stage 3 Track A — moment detection (docs/PROJECT_REFERENCE.md §7 Stage 3 / §8.5). n-grams +
+# keyword frequency per time window; surfaces which expressions spike (Gamesight's standout tool).
+# Track B (BERTopic + spaCy NER + nickname lexicon) is deferred. Loaded by src/topics.py.
+topics:
+  window_s: 60          # moment-detection window (seconds); video-relative, NOT wall-clock
+  ngram_range: [1, 3]   # unigrams..trigrams ("juiz ladrao", "o var e")
+  top_k: 15             # top n-grams kept per window
+  min_count: 3          # per-window floor: drop n-grams occurring fewer than this in the window
+  min_df: 5             # global CountVectorizer min_df (kills one-off noise across the match)
+  include_laugh: true         # keep the [LAUGH] token (strong mood signal)
+  include_emoji_emote: false  # exclude [EMOJI_*]/[EMOTE_*] so words don't drown (prototype default)
+
+# Stage 3 Track B — grouped topics + entity assignment (docs/PROJECT_REFERENCE.md §7 Stage 3 /
+# §8.3; D12). BERTopic semantic clustering + spaCy PT NER + the nickname lexicon
+# (src/resources/entities/entities.json) → per-entity "who gets blamed?" sentiment. Loaded by
+# src/topics_b.py. Needs `uv sync --group nlp` AND `uv run python -m spacy download pt_core_news_lg`.
+topics_b:
+  embedding_model: paraphrase-multilingual-MiniLM-L12-v2  # PT-capable sentence embeddings; fits 6 GB VRAM
+  batch_size: 64            # sentence-transformers encode batch (RTX 3050 6 GB; --batch-size overrides)
+  min_topic_size: 50        # BERTopic min cluster size (--min-topic-size overrides)
+  persist_embeddings: true  # cache <match_id>.embeddings.npy to skip recompute on re-runs
+  entity_lexicon: entities.json  # under src/resources/entities/
+  ner_batch_size: 256       # spaCy nlp.pipe batch size
+  min_entity_report: 50     # min message count for an entity to appear in the printed summary
+  fp16: true                # half precision for the embedder on CUDA (falls back to fp32)
+
+# Stage 4 — temporal analysis (docs/PROJECT_REFERENCE.md §7 Stage 4 / §8). Event-aligned,
+# delay-corrected windowed aggregates + timeline figures. No ML model; pandas/pyarrow/matplotlib
+# are core deps. Loaded by src/temporal.py.
+temporal:
+  window_s: 30           # fixed aggregation window (seconds); video-relative, NOT wall-clock
+  stream_delay_s: null   # global manual broadcast-delay fallback; null => auto-calibrate (D13)
+  search_range_s: 180    # delay-calibration grid search upper bound (0..this seconds)
+  peak_z: 3.0            # robust z-score threshold for volume/polarity peak detection
+  recovery_window_s: 600 # max lookahead (seconds) for the §8.4 reaction/recovery metrics
+  entity_min_count: 50   # min total messages before an entity gets per-window §8.3 rows
+
+# Event ground truth via API-Football v3 (src/events_api.py). The API key is NOT stored
+# here — set the environment variable named by api_key_env (only needed on a cache miss;
+# raw responses are cached under events_dir). Per-match inputs live in the registry below:
+# fixture_id + the two stream-video anchors (kickoff and second-half start).
+events_api:
+  base_url: https://v3.football.api-sports.io
+  api_key_env: API_FOOTBALL_KEY
+
+# Match registry. Each entry maps a stable match_id to a YouTube replay.
+matches:
+  # Brazil x Norway — FIFA World Cup 2026 (CazeTV watchalong, 9h44).
+  # This stream is long enough that yt-dlp truncates the chat replay at ~5h24, so it uses
+  # the innertube-seek backend to collect the full chat.
+  - match_id: BRA_vs_NOR_2026
+    # Display title used on the report figures (plot_style.humanize_match; optional —
+    # falls back to a cleaned-up match_id).
+    title: "Brasil × Noruega — Copa do Mundo 2026"
+    video_id: nJtyshk43Xo
+    url: https://www.youtube.com/watch?v=nJtyshk43Xo
+    downloader: innertube-seek
+    teams: BRA_vs_NOR
+    date: null
+    # Optional Stage-4 override: force the broadcast delay (seconds) instead of auto-calibrating.
+    # Leave absent to estimate it from the chat's own goal spikes once the event CSV is filled.
+    # stream_delay_s: null
+    # --- events_api.py inputs (fill in; anchors are stream-video times, seconds or H:MM:SS) ---
+    fixture_id: 1568100            # API-Football fixture id for this match
+    kickoff_video_s: "2:59:05"     # stream video time where the match kicks off
+    second_half_video_s: "4:06:16" # stream video time where the second half starts

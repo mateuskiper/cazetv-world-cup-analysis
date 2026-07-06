@@ -1,0 +1,62 @@
+[project]
+name = "live-stream-chat-analysis"
+version = "0.1.0"
+description = "Offline (post-stream) sentiment & topic analysis of CazeTV's YouTube live-chat replays from 2026 World Cup matches. Chat is primarily Portuguese (pt-BR)."
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    # Stage 0 (collection) — downloader. Pinned to yt-dlp git master (see [tool.uv.sources]):
+    # the innertube-seek backend in src/collect.py reuses yt-dlp's internal YouTube session, so
+    # we track the latest extraction fixes. The documented fallbacks chat-downloader/pytchat are
+    # BROKEN against current YouTube (both fail to parse the watch page) — do not rely on them.
+    "yt-dlp",
+    # Data handling — pandas + Parquet (pyarrow), JSONL by hand. See docs/PROJECT_REFERENCE.md §6.
+    "pandas",
+    "pyarrow",
+    # config/config.yaml — docs/PROJECT_REFERENCE.md §5.
+    "pyyaml",
+    # Stage 4 (temporal) timeline figures.
+    "matplotlib",
+]
+
+# Heavy NLP stack kept out of the base install. Pull with: uv sync --group nlp
+# Track A (n-grams / moment detection) only needs scikit-learn.
+# Track B (grouped topics + aspect-based sentiment) needs bertopic + sentence-transformers + spacy.
+[dependency-groups]
+# Test runner (unit tests under src/tests/). Lightweight; part of the default dev sync.
+dev = [
+    "pytest",
+]
+nlp = [
+    # Stage 2 sentiment — BERTimbau-based PT model, 4-class via wrapper logic.
+    "pysentimiento",
+    # Stage 3 Track A — n-grams + keyword frequency (CountVectorizer, ngram_range).
+    "scikit-learn",
+    # Stage 3 Track B — semantic topic clustering.
+    "bertopic",
+    "sentence-transformers",
+    # Stage 3 Track B — NER for entity/target extraction. PT model installed separately:
+    #   uv run python -m spacy download pt_core_news_lg
+    "spacy",
+    # Pinned explicitly so the CUDA build (see [tool.uv.sources]) is used on Windows.
+    # Target machine: Windows 11 + NVIDIA RTX 3050 6 GB. CUDA 12.6 supports Ampere (sm_86).
+    "torch",
+]
+
+[tool.uv]
+# This is an application, not an importable/distributable package.
+package = false
+
+# GPU (CUDA) build of torch for the Windows target. On other platforms torch falls back to the
+# default PyPI (CPU) wheel, keeping the universal lock valid. Only cu126 ships torch 2.12.1 wins.
+[[tool.uv.index]]
+name = "pytorch-cu126"
+url = "https://download.pytorch.org/whl/cu126"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu126", marker = "sys_platform == 'win32'" }]
+# yt-dlp from git master: current YouTube gates extraction behind JS challenges that only the
+# latest yt-dlp (+ a JS runtime such as Deno, and --remote-components ejs:github) solves. The
+# innertube-seek backend depends on yt-dlp's internal session, so we track master.
+yt-dlp = { git = "https://github.com/yt-dlp/yt-dlp" }

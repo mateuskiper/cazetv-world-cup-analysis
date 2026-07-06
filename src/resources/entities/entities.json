@@ -1,0 +1,545 @@
+{
+  "_comment": "Entity/nickname lexicon for Stage 3 Track B aspect-based sentiment (docs/PROJECT_REFERENCE.md §7 Stage 3, §8.3). Loaded by src/topics_b.py::load_entity_lexicon, which strips this key and builds a lowercased alias -> entity index. Each entity: canonical (display name), type (referee|team|player|coach|caster), team (BRA/SCO/null), aliases (nicknames + name variants, WITH and WITHOUT accents to match Stage-1 text_clean). Aliases are names/nicknames ONLY — never sentiment words like 'ladrao' (would over-assign). NER (spaCy PER/ORG/LOC) catches players not listed here; this lexicon fixes what NER misses (role words like 'juiz'/'var', informal nicknames, team shorthand). Player/coach rosters are match-specific: the seeded players below (grounded in the Track A top-terms 'vini'/'ney') are examples — extend per match; 2026 World Cup squads are unknown at build time.",
+  "entities": [
+    {
+      "canonical": "Arbitragem",
+      "type": "referee",
+      "team": null,
+      "aliases": [
+        "juiz",
+        "juíz",
+        "arbitro",
+        "árbitro",
+        "arbitragem",
+        "var",
+        "bandeirinha",
+        "bandeira",
+        "quarto arbitro",
+        "arbitro de video",
+        "juiz de video"
+      ]
+    },
+    {
+      "canonical": "Brasil",
+      "type": "team",
+      "team": "BRA",
+      "aliases": [
+        "brasil",
+        "brazil",
+        "selecao",
+        "seleção",
+        "canarinho",
+        "hexa",
+        "verde e amarela",
+        "amarelinha",
+        "scratch"
+      ]
+    },
+    {
+      "canonical": "Escócia",
+      "type": "team",
+      "team": "SCO",
+      "aliases": [
+        "escocia",
+        "escócia",
+        "scotland",
+        "tartan army",
+        "escoceses",
+        "escoces",
+        "escocês"
+      ]
+    },
+    {
+      "canonical": "Casimiro",
+      "type": "caster",
+      "team": null,
+      "aliases": [
+        "casimiro",
+        "caze",
+        "cazé",
+        "casigrande",
+        "casitunado"
+      ]
+    },
+    {
+      "canonical": "Vinícius Júnior",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "vini",
+        "vinicius",
+        "vinícius",
+        "vini jr",
+        "vinijr",
+        "vini junior",
+        "vinizinho",
+        "viny",
+        "vinny",
+        "vinicios"
+      ]
+    },
+    {
+      "canonical": "Neymar",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "ney",
+        "neymar",
+        "neymar jr",
+        "njr",
+        "menino ney",
+        "neyfruta",
+        "neymorto",
+        "cai cai"
+      ]
+    },
+    {
+      "canonical": "Carlo Ancelotti",
+      "type": "coach",
+      "team": "BRA",
+      "aliases": [
+        "carlo ancelotti",
+        "ancelotti",
+        "anceloti",
+        "ancelote"
+      ]
+    },
+    {
+      "canonical": "Alisson",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "alisson",
+        "alissom",
+        "áliso"
+      ]
+    },
+    {
+      "canonical": "Danilo",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "danilo"
+      ]
+    },
+    {
+      "canonical": "Marquinhos",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "marquinhos"
+      ]
+    },
+    {
+      "canonical": "Gabriel",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "gabriel"
+      ]
+    },
+    {
+      "canonical": "Douglas Santos",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "douglas santos"
+      ]
+    },
+    {
+      "canonical": "Bruno Guimaraes",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "bruno guimaraes",
+        "guimaraes"
+      ]
+    },
+    {
+      "canonical": "Casemiro",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "casemiro"
+      ]
+    },
+    {
+      "canonical": "Lucas Paqueta",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "lucas paqueta",
+        "paqueta",
+        "paquetá",
+        "lucas paquetá",
+        "paketa"
+      ]
+    },
+    {
+      "canonical": "Rayan",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "rayan"
+      ]
+    },
+    {
+      "canonical": "M. Cunha",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "m. cunha",
+        "cunha",
+        "matheus cunha",
+        "cunhã"
+      ]
+    },
+    {
+      "canonical": "Vinicius Junior",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "vinicius junior"
+      ]
+    },
+    {
+      "canonical": "Ederson",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "ederson"
+      ]
+    },
+    {
+      "canonical": "Weverton",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "weverton"
+      ]
+    },
+    {
+      "canonical": "Alex Sandro",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "alex sandro",
+        "sandro"
+      ]
+    },
+    {
+      "canonical": "Leo Pereira",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "leo pereira",
+        "pereira"
+      ]
+    },
+    {
+      "canonical": "Ibanez",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "ibanez"
+      ]
+    },
+    {
+      "canonical": "G. Martinelli",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "g. martinelli",
+        "martinelli"
+      ]
+    },
+    {
+      "canonical": "Luiz Henrique",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "luiz henrique",
+        "henrique"
+      ]
+    },
+    {
+      "canonical": "Endrick",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "endrick",
+        "endrik",
+        "endryck",
+        "endrike",
+        "edrick"
+      ]
+    },
+    {
+      "canonical": "Fabinho",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "fabinho"
+      ]
+    },
+    {
+      "canonical": "Bremer",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "bremer"
+      ]
+    },
+    {
+      "canonical": "I. Thiago",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "i. thiago",
+        "thiago"
+      ]
+    },
+    {
+      "canonical": "Danilo Santos",
+      "type": "player",
+      "team": "BRA",
+      "aliases": [
+        "danilo santos"
+      ]
+    },
+    {
+      "canonical": "A. Gunn",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "a. gunn",
+        "gunn"
+      ]
+    },
+    {
+      "canonical": "N. Patterson",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "n. patterson",
+        "patterson"
+      ]
+    },
+    {
+      "canonical": "J. Hendry",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "j. hendry",
+        "hendry"
+      ]
+    },
+    {
+      "canonical": "S. McKenna",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "s. mckenna",
+        "mckenna"
+      ]
+    },
+    {
+      "canonical": "A. Robertson",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "a. robertson",
+        "robertson"
+      ]
+    },
+    {
+      "canonical": "L. Ferguson",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "l. ferguson",
+        "ferguson"
+      ]
+    },
+    {
+      "canonical": "K. McLean",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "k. mclean",
+        "mclean"
+      ]
+    },
+    {
+      "canonical": "B. Gannon-Doak",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "b. gannon-doak",
+        "gannon-doak"
+      ]
+    },
+    {
+      "canonical": "S. McTominay",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "s. mctominay",
+        "mctominay"
+      ]
+    },
+    {
+      "canonical": "J. McGinn",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "j. mcginn",
+        "mcginn"
+      ]
+    },
+    {
+      "canonical": "L. Shankland",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "l. shankland",
+        "shankland"
+      ]
+    },
+    {
+      "canonical": "C. Gordon",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "c. gordon",
+        "gordon"
+      ]
+    },
+    {
+      "canonical": "L. Kelly",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "l. kelly",
+        "kelly"
+      ]
+    },
+    {
+      "canonical": "J. Souttar",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "j. souttar",
+        "souttar"
+      ]
+    },
+    {
+      "canonical": "R. Christie",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "r. christie",
+        "christie"
+      ]
+    },
+    {
+      "canonical": "K. Tierney",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "k. tierney",
+        "tierney"
+      ]
+    },
+    {
+      "canonical": "A. Ralston",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "a. ralston",
+        "ralston"
+      ]
+    },
+    {
+      "canonical": "L. Dykes",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "l. dykes",
+        "dykes"
+      ]
+    },
+    {
+      "canonical": "G. Hanley",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "g. hanley",
+        "hanley"
+      ]
+    },
+    {
+      "canonical": "D. Hyam",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "d. hyam",
+        "hyam"
+      ]
+    },
+    {
+      "canonical": "C. Adams",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "c. adams",
+        "adams"
+      ]
+    },
+    {
+      "canonical": "G. Hirst",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "g. hirst",
+        "hirst"
+      ]
+    },
+    {
+      "canonical": "R. Stewart",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "r. stewart",
+        "stewart"
+      ]
+    },
+    {
+      "canonical": "A. Hickey",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "a. hickey",
+        "hickey"
+      ]
+    },
+    {
+      "canonical": "T. Fletcher",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "t. fletcher",
+        "fletcher"
+      ]
+    },
+    {
+      "canonical": "F. Curtis",
+      "type": "player",
+      "team": "SCO",
+      "aliases": [
+        "f. curtis",
+        "curtis"
+      ]
+    }
+  ]
+}

@@ -216,3 +216,21 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Pipeline data artifacts — large / regenerable, not version-controlled.
+# Stage 0 downloads + parsed JSONL, and Stage 1+ derived data. The match event
+# ground truth (src/data/events/*.csv) is a small hand-authored deliverable and stays tracked.
+src/data/raw/*
+src/data/interim/*
+src/data/processed/*
+!src/data/**/.gitkeep
+# Stage 4 prototype figures
+*.csv
+
+# AI
+.python-version
+/docs
+AGENTS.md
+.opencode
+CLAUDE.md
+.claude
